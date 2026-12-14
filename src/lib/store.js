@@ -4,8 +4,8 @@
  */
 
 import _isEmpty from "lodash/isEmpty";
-import { applyMiddleware, createStore } from "redux";
-import thunk from "redux-thunk";
+import { applyMiddleware, legacy_createStore as createStore } from "redux";
+import { withExtraArgument } from "redux-thunk";
 import rootReducer from "./state/reducers";
 import {
   INITIAL_APP_STATE,
@@ -95,6 +95,6 @@ export function createStoreWithConfig(appConfig) {
   return createStore(
     rootReducer,
     preloadedState,
-    applyMiddleware(thunk.withExtraArgument(appConfig))
+    applyMiddleware(withExtraArgument(appConfig))
   );
 }

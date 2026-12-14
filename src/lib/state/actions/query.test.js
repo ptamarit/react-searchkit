@@ -4,7 +4,7 @@
  */
 
 import configureMockStore from "redux-mock-store";
-import thunk from "redux-thunk";
+import { withExtraArgument } from "redux-thunk";
 import {
   executeQuery,
   onAppInitialized,
@@ -63,7 +63,7 @@ describe("test actions that update query state", () => {
       }),
     },
   };
-  const middlewares = [thunk.withExtraArgument(config)];
+  const middlewares = [withExtraArgument(config)];
   const storeMocker = configureMockStore(middlewares);
 
   const initialState = {
